@@ -18,7 +18,8 @@
         const frm = document.querySelector("form")
         const resp = document.querySelector("h3")
 
-        frm.addEventListener("submit", (e) =>{
+        // O script também é carregado no index2.html, que não tem formulário de login
+        if (frm) frm.addEventListener("submit", (e) =>{
             e.preventDefault()
 
             let nomeUsuario = document.getElementById("nomeUsuario").value
@@ -28,6 +29,8 @@
 
             if (loginAprovado) {
                 resp.innerText = "Login Aprovado!"
+                // Guarda o usuário logado: o index2.html depende dele para liberar o acesso
+                sessionStorage.setItem("usuarioLogado", nomeUsuario)
                 window.location.href = "index2.html"
             } else {
                 resp.style.color = "red"
